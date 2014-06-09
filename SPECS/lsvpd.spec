@@ -3,7 +3,7 @@
 
 Name:		%{name}
 Version:	%{version}
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	VPD/hardware inventory utilities for Linux
 
 Group:		Applications/System
@@ -15,6 +15,8 @@ Patch1:		lsvpd-1.6.7-ids-lookup.patch
 # is not yet exist in Fedora. Hence exclude building invscout.
 Patch2:		lsvpd-1.7.1-exclude_invscout.patch
 Patch3:		lsvpd-fix-terminology.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1088414
+Patch4:     lsvpd-licence-grant-link-perm.patch 
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:	libvpd-devel >= 2.2.1
 BuildRequires:	sg3_utils-devel zlib-devel automake libtool
@@ -39,6 +41,7 @@ on POWER PC based systems.
 %patch1 -p0 -b .lookup
 %patch2 -p1 -b .exclude_invscout
 %patch3 -p1 -b .fix_term
+%patch4 -p1
 
 %build
 ./bootstrap.sh
@@ -72,6 +75,9 @@ on POWER PC based systems.
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Mon Apr 28 2014 Jakub Čajka <jcajka@redhat.com> - 1.7.1-4
+- Resolves: #1088414 - RHEL7.0 - lsvpd: License: Grant permission to link with librtas library
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.7.1-3
 - Mass rebuild 2013-12-27
 
