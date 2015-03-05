@@ -1,29 +1,25 @@
 %define name lsvpd
-%define version 1.7.1
+%define version 1.7.5
 
 Name:		%{name}
 Version:	%{version}
-Release:	4%{?dist}
+Release:	3%{?dist}
 Summary:	VPD/hardware inventory utilities for Linux
 
 Group:		Applications/System
 License:	GPLv2+
 URL:		http://linux-diag.sf.net/Lsvpd.html
 Source0:	http://downloads.sourceforge.net/linux-diag/%{name}-%{version}.tar.gz
-Patch1:		lsvpd-1.6.7-ids-lookup.patch
-# invscout command is shipped in IBMinvscout package, which
-# is not yet exist in Fedora. Hence exclude building invscout.
-Patch2:		lsvpd-1.7.1-exclude_invscout.patch
-Patch3:		lsvpd-fix-terminology.patch
-# https://bugzilla.redhat.com/show_bug.cgi?id=1088414
-Patch4:     lsvpd-licence-grant-link-perm.patch 
+# BZ#1174174
+Patch0: 0001-lsmcode-Read-entire-proc-cpuinfo-to-fetch-platform.patch
+
 BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:	libvpd-devel >= 2.2.1
 BuildRequires:	sg3_utils-devel zlib-devel automake libtool
 BuildRequires:	librtas-devel
 Requires(post): /usr/sbin/vpdupdate
 
-ExclusiveArch: ppc ppc64
+ExclusiveArch: ppc64 ppc64le
 
 %description
 The lsvpd package contains all of the lsvpd, lscfg and lsmcode
@@ -38,10 +34,7 @@ on POWER PC based systems.
 
 %prep
 %setup -q
-%patch1 -p0 -b .lookup
-%patch2 -p1 -b .exclude_invscout
-%patch3 -p1 -b .fix_term
-%patch4 -p1
+%patch0 -p1 -b .kvmfix
 
 %build
 ./bootstrap.sh
@@ -55,11 +48,13 @@ on POWER PC based systems.
 %{__rm} -rf $RPM_BUILD_ROOT
 %{__make} install DESTDIR=$RPM_BUILD_ROOT
 
-%post -p /usr/sbin/vpdupdate
+%post
+# do not fail in KVM guest
+/usr/sbin/vpdupdate || :
 
 %files 
 %defattr(-,root,root,-)
-%doc COPYING INSTALL NEWS README TODO
+%doc COPYING INSTALL NEWS README
 %{_sbindir}/lsvpd
 %{_sbindir}/lscfg
 %{_sbindir}/lsmcode
@@ -75,6 +70,20 @@ on POWER PC based systems.
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Mon Dec 15 2014 Jakub Čajka <jcajka@redhat.com> - 1.7.5-3
+- Resolves: #1174174 - lsvpd to report "Not supported on PowerKVM guest"
+
+* Mon Nov 10 2014 Jakub Čajka <jcajka@redhat.com> - 1.7.5-2
+- Related: #1161551 - librtas package update - rebuild
+
+* Thu Sep 04 2014 Jakub Čajka <jcajka@redhat.com> - 1.7.5-1
+- Related: #1088597 - [7.1 FEAT] lsvpd package update - ppc64
+- Rebase to 1.7.5
+
+* Thu Aug 21 2014 Jakub Čajka <jcajka@redhat.com> - 1.7.4-1
+- Resolves: #1088597 - [7.1 FEAT] lsvpd package update - ppc64
+- Resolves: #1124004 - lsvpd needs ppc64le added to ExclusiveArch
+
 * Mon Apr 28 2014 Jakub Čajka <jcajka@redhat.com> - 1.7.1-4
 - Resolves: #1088414 - RHEL7.0 - lsvpd: License: Grant permission to link with librtas library
 
