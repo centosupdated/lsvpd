@@ -1,0 +1,32 @@
+lsvpd: Defer the freeing of devSg
+
+From: Janani <jananive@linux.vnet.ibm.com>
+
+After calling basename, we need to defer freeing the pointer.
+
+This is because the basename function may return pointers to statically allocated
+memory which may be overwritten by subsequent calls.  They may return a pointer to some
+part of path and hence the string refered to by the path  should not be modified or
+freed until the pointer returned by the function is no longer required.
+
+Signed-off-by: Janani Venkataraman <jananive@linux.vnet.ibm.com>
+---
+ src/internal/sys_interface/sysfs_SCSI_Fill.cpp |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/internal/sys_interface/sysfs_SCSI_Fill.cpp b/src/internal/sys_interface/sysfs_SCSI_Fill.cpp
+index 66b3b20..f434542 100755
+--- a/src/internal/sys_interface/sysfs_SCSI_Fill.cpp
++++ b/src/internal/sys_interface/sysfs_SCSI_Fill.cpp
+@@ -1465,10 +1465,10 @@ namespace lsvpd
+ 			return;
+ 		devSg = strdup(path.c_str());
+ 		sg = basename(devSg);
+-		free(devSg);
+ 		if (sg == "")
+ 			return;
+ 		cmd = "2>/dev/null iprconfig -c show-details " + sg;
++		free(devSg);
+ 		if (HelperFunctions::execCmd(cmd.c_str(), output)) 
+ 			return;
+ 

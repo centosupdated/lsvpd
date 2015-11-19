@@ -3,17 +3,18 @@
 
 Name:		%{name}
 Version:	%{version}
-Release:	3%{?dist}
+Release:	4%{?dist}
 Summary:	VPD/hardware inventory utilities for Linux
-
 Group:		Applications/System
 License:	GPLv2+
 URL:		http://linux-diag.sf.net/Lsvpd.html
+
 Source0:	http://downloads.sourceforge.net/linux-diag/%{name}-%{version}.tar.gz
+
 # BZ#1174174
 Patch0: 0001-lsmcode-Read-entire-proc-cpuinfo-to-fetch-platform.patch
+Patch1: lsvpd-1.7.5-vpdupdate-syntax-error-unexpected-eof-fix.patch
 
-BuildRoot:	%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:	libvpd-devel >= 2.2.1
 BuildRequires:	sg3_utils-devel zlib-devel automake libtool
 BuildRequires:	librtas-devel
@@ -35,25 +36,21 @@ on POWER PC based systems.
 %prep
 %setup -q
 %patch0 -p1 -b .kvmfix
+%patch1 -p1 -b .sntx-err
 
 %build
 ./bootstrap.sh
 %configure
 %{__make} %{?_smp_mflags}
 
-%clean 
-%{__rm} -rf $RPM_BUILD_ROOT
-
 %install
-%{__rm} -rf $RPM_BUILD_ROOT
 %{__make} install DESTDIR=$RPM_BUILD_ROOT
 
 %post
 # do not fail in KVM guest
 /usr/sbin/vpdupdate || :
 
-%files 
-%defattr(-,root,root,-)
+%files
 %doc COPYING INSTALL NEWS README
 %{_sbindir}/lsvpd
 %{_sbindir}/lscfg
@@ -70,6 +67,12 @@ on POWER PC based systems.
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Mon Oct 12 2015 Jaromir Capik <jcapik@redhat.com> - 1.7.5-4
+- Fixing syntax error when running vpdupdate (#1184517)
+- Cleaning the spec file
+- Fixing bogus dates in the changelog
+- Resolves: #1184517
+
 * Mon Dec 15 2014 Jakub Čajka <jcajka@redhat.com> - 1.7.5-3
 - Resolves: #1174174 - lsvpd to report "Not supported on PowerKVM guest"
 
@@ -181,7 +184,7 @@ on POWER PC based systems.
 * Tue Mar 4 2008 - Eric Munson <ebmunson@us.ibm.com> - 1.6.2-1
 - Updating for lsvpd-1.6.2
 
-* Tue Mar 3 2008 - Eric Munson <ebmunson@us.ibm.com> - 1.6.1-1
+* Mon Mar 3 2008 - Eric Munson <ebmunson@us.ibm.com> - 1.6.1-1
 - Updating for lsvpd-1.6.1
 
 * Sat Feb 2 2008 - Eric Munson <ebmunson@us.ibm.com> - 1.6.0-1
@@ -209,5 +212,5 @@ on POWER PC based systems.
 - Removing #! from the beginning of the file.
 - Fixes requested by Fedora Community
 
-* Wed Oct 30 2007 - Eric Munson <ebmunson@us.ibm.com> - 1.3.5-1
+* Tue Oct 30 2007 - Eric Munson <ebmunson@us.ibm.com> - 1.3.5-1
 - Remove calls to ldconfig
