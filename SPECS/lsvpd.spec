@@ -1,19 +1,17 @@
 %define name lsvpd
-%define version 1.7.5
+%define version 1.7.7
 
 Name:		%{name}
 Version:	%{version}
-Release:	4%{?dist}
+Release:	2%{?dist}
 Summary:	VPD/hardware inventory utilities for Linux
 Group:		Applications/System
 License:	GPLv2+
 URL:		http://linux-diag.sf.net/Lsvpd.html
 
-Source0:	http://downloads.sourceforge.net/linux-diag/%{name}-%{version}.tar.gz
+Source0:	https://sourceforge.net/projects/linux-diag/files/lsvpd-new/v%{version}/%{name}-%{version}.tar.gz
 
-# BZ#1174174
-Patch0: 0001-lsmcode-Read-entire-proc-cpuinfo-to-fetch-platform.patch
-Patch1: lsvpd-1.7.5-vpdupdate-syntax-error-unexpected-eof-fix.patch
+Patch0:		lsvpd-1.7.7-lstat.patch
 
 BuildRequires:	libvpd-devel >= 2.2.1
 BuildRequires:	sg3_utils-devel zlib-devel automake libtool
@@ -35,8 +33,7 @@ on POWER PC based systems.
 
 %prep
 %setup -q
-%patch0 -p1 -b .kvmfix
-%patch1 -p1 -b .sntx-err
+%patch0 -p1 -b .ln
 
 %build
 ./bootstrap.sh
@@ -51,7 +48,8 @@ on POWER PC based systems.
 /usr/sbin/vpdupdate || :
 
 %files
-%doc COPYING INSTALL NEWS README
+%doc README NEWS
+%license COPYING
 %{_sbindir}/lsvpd
 %{_sbindir}/lscfg
 %{_sbindir}/lsmcode
@@ -67,6 +65,14 @@ on POWER PC based systems.
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Mon Jun 13 2016 Sinny Kumari <skumari@redhat.com> - 1.7.7-2
+- Resolves: #1344202 - STC860:Tuleta:Ohiofp1:lsvpd error reported on RHEL7.2 LE
+
+* Thu Apr 14 2016 Sinny Kumari <skumari@redhat.com> - 1.7.7-1
+- Patches removed, fix available in 1.7.7 release
+- Resolves: #1182030 - lsvpd package update
+- Resolves: #1275415 - Houston LR in SRIOV mode, failed to configured eth* on RHEL-LE
+
 * Mon Oct 12 2015 Jaromir Capik <jcapik@redhat.com> - 1.7.5-4
 - Fixing syntax error when running vpdupdate (#1184517)
 - Cleaning the spec file

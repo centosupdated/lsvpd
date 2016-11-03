@@ -1,0 +1,115 @@
+From 22bf31003c097d993e73d22e745c36d16b5f85a2 Mon Sep 17 00:00:00 2001
+From: Ankit Kumar <ankit@linux.vnet.ibm.com>
+Date: Thu, 26 May 2016 15:27:49 +0530
+Subject: [PATCH] Add check if lstat gets failed
+
+Functions "fs_isDir/fs_isFile/fs_isLink" is used to check whether provided path
+is dir/file/symlink. If provided path to these functions doesn't exists, then
+execution shouldn't go ahead and check for other field. This patch fixes
+above mentioned issue by returning control with false status if path doesn't
+exists.
+This patch also optimize code.
+
+Signed-off-by: Ankit Kumar <ankit@linux.vnet.ibm.com>
+Reviewed-by: Vaibhav Jain <vaibhav@linux.vnet.ibm.com>
+Signed-off-by: Vasant Hegde <hegdevasant@linux.vnet.ibm.com>
+---
+ src/internal/sys_interface/fswalk.cpp | 50 +++++------------------------------
+ 1 file changed, 6 insertions(+), 44 deletions(-)
+
+diff --git a/src/internal/sys_interface/fswalk.cpp b/src/internal/sys_interface/fswalk.cpp
+index a3dadaf..eb7ef91 100644
+--- a/src/internal/sys_interface/fswalk.cpp
++++ b/src/internal/sys_interface/fswalk.cpp
+@@ -106,82 +106,44 @@ int FSWalk::fs_isDir(char *path)
+ {
+ 	struct stat astats;
+ 
+-	if ((lstat(path, &astats)) != 0) {
+-		return false;
+-	}
+-	if (S_ISDIR(astats.st_mode))
+-		return true;
+-	return false;
+-
++	return (lstat(path, &astats) == 0) && S_ISDIR(astats.st_mode);
+ }
+ 
+ int FSWalk::fs_isFile(char *path)
+ {
+ 	struct stat astats;
+ 
+-	if ((lstat(path, &astats)) != 0) {
+-		return false;
+-	}
+-	if (S_ISREG(astats.st_mode))
+-		return true;
+-	return false;
++	return (lstat(path, &astats) == 0) && S_ISREG(astats.st_mode);
+ }
+ 
+ int FSWalk::fs_isLink(char *path)
+ {
+ 	struct stat astats;
+ 
+-	if ((lstat(path, &astats)) != 0) {
+-		return false;
+-	}
+-
+-	if (S_ISLNK((astats.st_mode))) {
+-		return true;
+-	}
+-
+-	return false;
++	return (lstat(path, &astats) == 0) && S_ISLNK(astats.st_mode);
+ }
+ 
+ /* String versions */
+ 
+ int FSWalk::fs_isDir(string path)
+ {
+-	int ret = false;
+ 	struct stat astats;
+ 
+-	if ((lstat(path.c_str(), &astats)) != 0)
+-		ret = false;
+-	if (S_ISDIR(astats.st_mode))
+-		ret = true;
+-
+-	return ret;
+-
++	return (lstat(path.c_str(), &astats) == 0) && S_ISDIR(astats.st_mode);
+ }
+ 
+ int FSWalk::fs_isFile(string path)
+ {
+-	int ret = false;
+ 	struct stat astats;
+ 
+-	if ((lstat(path.c_str(), &astats)) != 0)
+-		ret = false;
+-	if (S_ISREG(astats.st_mode))
+-		ret = true;
+-
+-	return ret;
++	return (lstat(path.c_str(), &astats) == 0) && S_ISREG(astats.st_mode);
+ }
+ 
+ int FSWalk::fs_isLink(string path)
+ {
+-	int ret = false;
+ 	struct stat astats;
+ 
+-	if ((lstat(path.c_str(), &astats)) != 0)
+-		ret = false;
+-	if (S_ISLNK(astats.st_mode))
+-		ret = true;
+-
+-	return ret;
++	return (lstat(path.c_str(), &astats) == 0) && S_ISLNK(astats.st_mode);
+ }
+ 
+ /* getDirContents(char * path, char type, char **dirList)
+-- 
+2.4.11
+
