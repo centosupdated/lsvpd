@@ -1,17 +1,15 @@
 %define name lsvpd
-%define version 1.7.7
+%define version 1.7.8
 
 Name:		%{name}
 Version:	%{version}
-Release:	2%{?dist}
+Release:	1%{?dist}
 Summary:	VPD/hardware inventory utilities for Linux
 Group:		Applications/System
 License:	GPLv2+
 URL:		http://linux-diag.sf.net/Lsvpd.html
 
 Source0:	https://sourceforge.net/projects/linux-diag/files/lsvpd-new/v%{version}/%{name}-%{version}.tar.gz
-
-Patch0:		lsvpd-1.7.7-lstat.patch
 
 BuildRequires:	libvpd-devel >= 2.2.1
 BuildRequires:	sg3_utils-devel zlib-devel automake libtool
@@ -33,7 +31,6 @@ on POWER PC based systems.
 
 %prep
 %setup -q
-%patch0 -p1 -b .ln
 
 %build
 ./bootstrap.sh
@@ -65,6 +62,12 @@ on POWER PC based systems.
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Thu Mar 23 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-1
+- Resolves: #1380652 - package update to 1.7.8
+
+* Mon Mar 20 2017 Sinny Kumari <skumari@redhat.com> - 1.7.7-3
+- Related: #1380656 - Rebuild due to soname change in librtas
+
 * Mon Jun 13 2016 Sinny Kumari <skumari@redhat.com> - 1.7.7-2
 - Resolves: #1344202 - STC860:Tuleta:Ohiofp1:lsvpd error reported on RHEL7.2 LE
 
