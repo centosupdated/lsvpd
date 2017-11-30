@@ -3,13 +3,14 @@
 
 Name:		%{name}
 Version:	%{version}
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	VPD/hardware inventory utilities for Linux
 Group:		Applications/System
 License:	GPLv2+
 URL:		http://linux-diag.sf.net/Lsvpd.html
 
 Source0:	https://sourceforge.net/projects/linux-diag/files/lsvpd-new/v%{version}/%{name}-%{version}.tar.gz
+Patch0:	0001-lsvpd-Add-workaround-for-std-ios_base-failure-issue.patch
 
 BuildRequires:	libvpd-devel >= 2.2.1
 BuildRequires:	sg3_utils-devel zlib-devel automake libtool
@@ -31,6 +32,7 @@ on POWER PC based systems.
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 ./bootstrap.sh
@@ -62,6 +64,9 @@ on POWER PC based systems.
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Tue Oct 17 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-2
+- Resolves: #1502998 - vpdupdate aborts due to EIO on read of sysfs vpd file
+
 * Thu Mar 23 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-1
 - Resolves: #1380652 - package update to 1.7.8
 
