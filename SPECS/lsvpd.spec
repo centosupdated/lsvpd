@@ -64,8 +64,8 @@ on POWER PC based systems.
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
-* Tue Sep 26 2017 Josh Boyer <jwboyer@redhat.com> - 1.7.8-2
-- Resolves: #1494679 - vpdupdate creates a core dump
+* Tue Oct 17 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-2
+- Resolves: #1502998 - vpdupdate aborts due to EIO on read of sysfs vpd file
 
 * Thu Mar 23 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-1
 - Resolves: #1380652 - package update to 1.7.8
