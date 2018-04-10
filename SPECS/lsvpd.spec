@@ -3,7 +3,7 @@
 
 Name:		%{name}
 Version:	%{version}
-Release:	2%{?dist}
+Release:	5%{?dist}
 Summary:	VPD/hardware inventory utilities for Linux
 Group:		Applications/System
 License:	GPLv2+
@@ -11,6 +11,8 @@ URL:		http://linux-diag.sf.net/Lsvpd.html
 
 Source0:	https://sourceforge.net/projects/linux-diag/files/lsvpd-new/v%{version}/%{name}-%{version}.tar.gz
 Patch0:	0001-lsvpd-Add-workaround-for-std-ios_base-failure-issue.patch
+Patch1:	0002-lsvpd-Added-host-value-check-and-removing-hyphen-so-that-location-code-start.patch
+Patch3:	lsvpd-1.7.8-firmware-info.patch
 
 BuildRequires:	libvpd-devel >= 2.2.1
 BuildRequires:	sg3_utils-devel zlib-devel automake libtool
@@ -31,8 +33,7 @@ firmware levels.  lsvio lists virtual devices, usually only found
 on POWER PC based systems.
 
 %prep
-%setup -q
-%patch0 -p1
+%autosetup -p1
 
 %build
 ./bootstrap.sh
@@ -64,8 +65,18 @@ on POWER PC based systems.
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
-* Tue Oct 17 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-2
-- Resolves: #1502998 - vpdupdate aborts due to EIO on read of sysfs vpd file
+* Tue Dec 12 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-5
+- Resolves: #1523230 - lsmcode fails to retrieve firmware information
+
+* Tue Nov 21 2017 Than Ngo <than@redhat.com> - 1.7.8-4
+- Resolves: #1498066, usysident shows different status for same location code
+
+* Fri Oct 06 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-3
+- Increase spec file Release value for new build
+- Related: #1496685 - vpdupdate aborts due to EIO on read of sysfs vpd file
+
+* Tue Sep 26 2017 Josh Boyer <jwboyer@redhat.com> - 1.7.8-2
+- Resolves: #1494679 - vpdupdate creates a core dump
 
 * Thu Mar 23 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-1
 - Resolves: #1380652 - package update to 1.7.8
