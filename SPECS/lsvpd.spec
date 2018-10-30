@@ -1,21 +1,18 @@
 %define name lsvpd
-%define version 1.7.8
+%define version 1.7.9
 
 Name:		%{name}
 Version:	%{version}
-Release:	5%{?dist}
+Release:	1%{?dist}
 Summary:	VPD/hardware inventory utilities for Linux
 Group:		Applications/System
 License:	GPLv2+
 URL:		http://linux-diag.sf.net/Lsvpd.html
 
 Source0:	https://sourceforge.net/projects/linux-diag/files/lsvpd-new/v%{version}/%{name}-%{version}.tar.gz
-Patch0:	0001-lsvpd-Add-workaround-for-std-ios_base-failure-issue.patch
-Patch1:	0002-lsvpd-Added-host-value-check-and-removing-hyphen-so-that-location-code-start.patch
-Patch3:	lsvpd-1.7.8-firmware-info.patch
 
-BuildRequires:	libvpd-devel >= 2.2.1
 BuildRequires:	sg3_utils-devel zlib-devel automake libtool
+BuildRequires:	libvpd-devel
 BuildRequires:	librtas-devel
 Requires(post): /usr/sbin/vpdupdate
 
@@ -65,6 +62,14 @@ on POWER PC based systems.
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Thu Jun 21 2018 Sinny Kumari <skumari@redhat.com> - 1.7.9-1
+- Resolves: #1456541 - lsvpd package update to v1.7.9
+- Remove patches, already available in 1.7.9
+- BuildRequires on libvpd-devel package
+
+* Fri May 18 2018 Sinny Kumari <skumari@redhat.com> - 1.7.8-6
+- Resolves: #1549431 - lsmcode -A is not showing any output on Power 9
+
 * Tue Dec 12 2017 Sinny Kumari <skumari@redhat.com> - 1.7.8-5
 - Resolves: #1523230 - lsmcode fails to retrieve firmware information
 
