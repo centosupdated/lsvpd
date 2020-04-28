@@ -1,5 +1,5 @@
 %define name lsvpd
-%define version 1.7.9
+%define version 1.7.10
 
 Name:		%{name}
 Version:	%{version}
@@ -63,9 +63,13 @@ exit 0
 %{_mandir}/man8/lsmcode.8.gz
 %config %{_sysconfdir}/lsvpd/scsi_templates.conf
 %config %{_sysconfdir}/lsvpd/cpu_mod_conv.conf
+%config %{_sysconfdir}/lsvpd/nvme_templates.conf
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Tue Nov 05 2019 Than Ngo <than@redhat.com> - 1.7.10-1
+- Rebase to 1.7.10
+
 * Fri Jul 06 2018 Sinny Kumari<sinnykumari@fedoraproject.org> - 1.7.9-1
 - Rebase to 1.7.9
 
