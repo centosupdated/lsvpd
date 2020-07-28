@@ -1,5 +1,5 @@
 %define name lsvpd
-%define version 1.7.10
+%define version 1.7.11
 
 Name:		%{name}
 Version:	%{version}
@@ -8,11 +8,14 @@ Summary:	VPD/hardware inventory utilities for Linux
 
 Group:		Applications/System
 License:	GPLv2+
-URL:		http://linux-diag.sf.net/Lsvpd.html
-Source0:	https://sourceforge.net/projects/linux-diag/files/lsvpd-new/%{version}/%{name}-%{version}.tar.gz
+URL:		https://github.com/power-ras/%{name}/releases
+Source:		https://github.com/power-ras/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:	libvpd-devel >= 2.2.1
-BuildRequires:	sg3_utils-devel zlib-devel automake libtool
+BuildRequires:	libvpd-devel >= 2.2.5
+BuildRequires:	sg3_utils-devel
+BuildRequires:	zlib-devel
+BuildRequires:	automake
+BuildRequires:	libtool
 BuildRequires:	librtas-devel
 
 Requires(post): %{_sbindir}/vpdupdate
@@ -67,6 +70,9 @@ exit 0
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Mon Apr 06 2020 Than Ngo <than@redhat.com> - 1.7.11-1
+- Resolves: #1779204, rebase 1.7.11
+
 * Tue Nov 05 2019 Than Ngo <than@redhat.com> - 1.7.10-1
 - Rebase to 1.7.10
 
