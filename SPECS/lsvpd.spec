@@ -1,22 +1,26 @@
 %define name lsvpd
 %define version 1.7.11
 
-Name:		%{name}
-Version:	%{version}
-Release:	1%{?dist}
-Summary:	VPD/hardware inventory utilities for Linux
+Name:    %{name}
+Version: %{version}
+Release: 2%{?dist}
+Summary: VPD/hardware inventory utilities for Linux
 
-Group:		Applications/System
-License:	GPLv2+
-URL:		https://github.com/power-ras/%{name}/releases
-Source:		https://github.com/power-ras/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
+Group:   Applications/System
+License: GPLv2+
+URL:     https://github.com/power-ras/%{name}/releases
+Source:  https://github.com/power-ras/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:	libvpd-devel >= 2.2.5
-BuildRequires:	sg3_utils-devel
-BuildRequires:	zlib-devel
-BuildRequires:	automake
-BuildRequires:	libtool
-BuildRequires:	librtas-devel
+Patch0:  lsvpd-1.7.11-fa1638452b8299f1a7f8e9a94259b25218a92acc.patch
+Patch1:  lsvpd-1.7.11-cc99870797f732129b4d2703a37461dac7c27098.patch
+Patch2:  lsvpd-1.7.11-0359436fdd467acd70c9fefa471570681d31e619.patch
+
+BuildRequires: libvpd-devel >= 2.2.5
+BuildRequires: sg3_utils-devel
+BuildRequires: zlib-devel
+BuildRequires: automake
+BuildRequires: libtool
+BuildRequires: librtas-devel
 
 Requires(post): %{_sbindir}/vpdupdate
 
@@ -34,7 +38,7 @@ firmware levels.  lsvio lists virtual devices, usually only found
 on POWER PC based systems.
 
 %prep
-%autosetup
+%autosetup -p1
 
 %build
 ./bootstrap.sh
@@ -70,6 +74,9 @@ exit 0
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Tue Jan 26 2021 Than Ngo <than@redhat.com> - 1.7.11-2
+- Resolves: #1920497, Vendor and Device information mismatch for usb-xhci
+
 * Mon Apr 06 2020 Than Ngo <than@redhat.com> - 1.7.11-1
 - Resolves: #1779204, rebase 1.7.11
 
