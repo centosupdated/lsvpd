@@ -1,5 +1,5 @@
 %define name lsvpd
-%define version 1.7.12
+%define version 1.7.13
 
 Name:    %{name}
 Version: %{version}
@@ -70,6 +70,10 @@ exit 0
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Tue Sep 28 2021 Than Ngo <than@redhat.com> - 1.7.13-1
+- Resolves: #1993557, rebase to 1.7.13
+- Resolves: #2000736, incorrect location code for USB devices
+
 * Mon May 17 2021 Than Ngo <than@redhat.com> - 1.7.12-1
 - Resolves: #1844428, rebase to 1.7.12
 
