@@ -1,5 +1,5 @@
 %define name lsvpd
-%define version 1.7.13
+%define version 1.7.14
 
 Name:    %{name}
 Version: %{version}
@@ -11,12 +11,14 @@ License: GPLv2+
 URL:     https://github.com/power-ras/%{name}/releases
 Source:  https://github.com/power-ras/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires: libvpd-devel >= 2.2.5
+BuildRequires: gcc-c++
+BuildRequires: libvpd-devel >= 2.2.9
 BuildRequires: sg3_utils-devel
 BuildRequires: zlib-devel
 BuildRequires: automake
 BuildRequires: libtool
 BuildRequires: librtas-devel
+BuildRequires: make
 
 Requires(post): %{_sbindir}/vpdupdate
 
@@ -70,6 +72,9 @@ exit 0
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Fri May 13 2022 Than Ngo <than@redhat.com> - 1.7.14-1
+- Resolves: #2051316, rebase to 1.7.14
+
 * Tue Sep 28 2021 Than Ngo <than@redhat.com> - 1.7.13-1
 - Resolves: #1993557, rebase to 1.7.13
 - Resolves: #2000736, incorrect location code for USB devices
