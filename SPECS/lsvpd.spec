@@ -1,9 +1,9 @@
 %define name lsvpd
-%define version 1.7.12
+%define version 1.7.14
 
 Name:		%{name}
 Version:	%{version}
-Release:	3%{?dist}
+Release:	1%{?dist}
 Summary:	VPD/hardware inventory utilities for Linux
 
 License:	GPLv2+
@@ -11,7 +11,7 @@ URL:    https://github.com/power-ras/%{name}/releases
 Source: https://github.com/power-ras/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires: gcc-c++
-BuildRequires: libvpd-devel >= 2.2.5
+BuildRequires: libvpd-devel >= 2.2.9
 BuildRequires: sg3_utils-devel
 BuildRequires: zlib-devel
 BuildRequires: automake
@@ -72,6 +72,9 @@ exit 0
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Fri May 06 2022 Than Ngo <than@redhat.com> - 1.7.14-1
+- Resolves: #2051289, rebase to 1.7.14
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.7.12-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
