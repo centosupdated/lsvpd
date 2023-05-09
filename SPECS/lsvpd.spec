@@ -1,14 +1,17 @@
 %define name lsvpd
 %define version 1.7.14
 
-Name:		%{name}
-Version:	%{version}
-Release:	1%{?dist}
-Summary:	VPD/hardware inventory utilities for Linux
+Name: lsvpd
+Version: 1.7.14
+Release: 2%{?dist}
+Summary: VPD/hardware inventory utilities for Linux
 
-License:	GPLv2+
-URL:    https://github.com/power-ras/%{name}/releases
+License: GPLv2+
+URL: https://github.com/power-ras/%{name}/releases
 Source: https://github.com/power-ras/%{name}/archive/v%{version}/%{name}-%{version}.tar.gz
+
+Patch0: lsvpd-git1ca39c.patch
+Patch1: lsvpd-git6ff86f.patch
 
 BuildRequires: gcc-c++
 BuildRequires: libvpd-devel >= 2.2.9
@@ -72,6 +75,9 @@ exit 0
 %dir %{_sysconfdir}/lsvpd
 
 %changelog
+* Sun Feb 05 2023 Than Ngo <than@redhat.com> - 1.7.14-2
+- Resolves: #2164975, add NVME f1h log page VPD information 
+
 * Fri May 06 2022 Than Ngo <than@redhat.com> - 1.7.14-1
 - Resolves: #2051289, rebase to 1.7.14
 
